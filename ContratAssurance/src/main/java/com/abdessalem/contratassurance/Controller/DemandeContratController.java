@@ -24,9 +24,18 @@ public class DemandeContratController {
         }
     }
 
-    // ✅ Get all demandes
+
     @GetMapping(path = "liste")
-    public List<DemandeContrat> getAllDemandes() {
-        return service_demande.getAllDemandes();
+//    public List<DemandeContrat> getAllDemandes() {
+//        return service_demande.getAllDemandes();
+//    }
+    public ResponseEntity<?> liste() {
+        try {
+
+            return  ResponseEntity.ok(service_demande.getAllDemandes());
+        } catch (Exception exception) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(exception.getMessage());
+        }
     }
+
 }
