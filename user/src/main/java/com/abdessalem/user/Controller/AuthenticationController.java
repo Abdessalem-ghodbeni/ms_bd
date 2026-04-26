@@ -36,7 +36,7 @@ import java.security.SecureRandom;
 import java.util.*;
 
 @RestController
-@CrossOrigin("*")
+//@CrossOrigin("*")
 @RequestMapping("/auth")
 @RequiredArgsConstructor
 @Slf4j

@@ -7,8 +7,12 @@ import org.springframework.cloud.gateway.route.RouteLocator;
 import org.springframework.cloud.gateway.route.builder.RouteLocatorBuilder;
 import org.springframework.context.annotation.Bean;
 
+
 @EnableDiscoveryClient
+//@CrossOrigin("*")
 @SpringBootApplication
+//@EnableAspectJAutoProxy
+//@ComponentScan(basePackages = {"com.abdessalem.apigatewayghodbeny","com.abdessalem.apigatewayghodbeny.CorsCongiguration"})
 public class ApiGatewayGhodbenyApplication {
 
     public static void main(String[] args) {
@@ -21,10 +25,8 @@ public class ApiGatewayGhodbenyApplication {
                         .uri("lb://ContratAssurance")
                 )
                 .route("user", r->r.path("/user/**")
-
                      .uri("lb://user")
                 )
                 .build();
     }
-
 }

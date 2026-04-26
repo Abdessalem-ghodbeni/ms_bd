@@ -10,8 +10,8 @@ import { catchError } from 'rxjs';
 export class AuthService {
   constructor(private http: HttpClient) {}
 
-  login(user: LoginRequest) {
-    return this.http.post(`${environment.baseUrl}/auth/login`, user).pipe(
+  login(user: any) {
+    return this.http.post(`${environment.baseUrl}/user/auth/login`, user).pipe(
       catchError((error) => {
         console.log('errrr', error);
         throw error;
