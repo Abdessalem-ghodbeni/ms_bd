@@ -1,5 +1,6 @@
 package com.abdessalem.user.Entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -52,7 +53,8 @@ public class User implements Serializable, UserDetails {
     @UpdateTimestamp
     private LocalDateTime dateModification;
     @Column(name = "is_active")
-    private boolean isActive = true;
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private Boolean isActive=false;
 
     //    @Override
 //    public Collection<? extends GrantedAuthority> getAuthorities() {
@@ -91,6 +93,6 @@ public class User implements Serializable, UserDetails {
     }
     @Override
     public boolean isEnabled() {
-        return true;
+        return isActive;
     }
 }

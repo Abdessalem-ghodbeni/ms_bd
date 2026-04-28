@@ -8,4 +8,10 @@ export const routes: Routes = [
   { path: 'home', component: Home },
   { path: 'signup', component: Signup },
   { path: 'signin', component: Signin },
+  {
+    path: 'admin',
+    loadChildren: () => import('./Modules/admin/admin-module').then((m) => m.AdminModule),
+    // canActivate: [authGuard],
+    data: { roles: ['ADMIN'] },
+  },
 ];

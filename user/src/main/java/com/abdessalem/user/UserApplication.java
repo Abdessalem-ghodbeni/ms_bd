@@ -39,9 +39,13 @@ public class UserApplication implements CommandLineRunner {
             admin.setNom("admin");
             admin.setPrenom("admin");
             admin.setRole(Role.ADMIN);
-            admin.setActive(admin.isActive());
+            admin.setIsActive(true);   // ✅ actif + enabled dès la création
             admin.setPassword(new BCryptPasswordEncoder().encode("admin"));
             adminRepository.save(admin);
+        } else if (!adminAccount.getIsActive()) {
+            // ✅ Réactiver si jamais désactivé accidentellement
+            adminAccount.setIsActive(true);
+            userRepository.save(adminAccount);
         }
     }
 }

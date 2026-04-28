@@ -4,6 +4,8 @@ import { AuthService } from '../../Core/Services/Authentification/auth-service';
 import { Router } from '@angular/router';
 import Swal from 'sweetalert2';
 import { CommonModule } from '@angular/common';
+import { LoginRequest } from '../../Core/Models/LoginRequest';
+import { Role } from '../../Core/Models/Role/Role.enum';
 
 @Component({
   selector: 'app-signin',
@@ -40,34 +42,70 @@ export class Signin {
 
     this.loading = true;
 
-    const payload = {
+    const payload: LoginRequest = {
       email: this.loginForm.value.email,
       password: this.loginForm.value.password,
-      isActive: true,
     };
     console.log('payload', payload);
-    this.authService.login(payload as any).subscribe({
-      next: (response) => {
-        this.loading = false;
+    this.authService.login(payload).subscribe({
+      next: (response: any) => {
+        if (response && response.userDetails && response.userDetails.enabled) {
+          if (!response.userDetails.active && response == 'ACCOUNT EST NON ACTIVE') {
+            Swal.fire({
+              icon: 'warning',
+              title: 'Account Disabled',
+              text: 'Your account is currently disabled. Please contact support.',
+            });
+            return;
+          }
+          // Toast success
+          const Toast = Swal.mixin({
+            toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 1500,
+            timerProgressBar: true,
+            didOpen: (toast) => {
+              toast.addEventListener('mouseenter', Swal.stopTimer);
+              toast.addEventListener('mouseleave', Swal.resumeTimer);
+            },
+          });
 
-        Swal.fire({
-          position: 'top-end',
-          icon: 'success',
-          title: 'Connexion réussie',
-          showConfirmButton: false,
-          timer: 1500,
-        });
+          Toast.fire({
+            icon: 'success',
+            title: `Welcome back, ${response.userDetails.username || 'User'}!`,
+          });
 
-        // this.router.navigate(['/admin']);
+          // Stocker les informations utilisateur et les tokens dans le localStorage
+          localStorage.setItem('userconnect', JSON.stringify(response.userDetails));
+          localStorage.setItem('id_User', response.id);
+          localStorage.setItem('accessToken', response.accessToken);
+
+          localStorage.setItem('refreshToken', response.refreshToken);
+          localStorage.setItem('state', '0');
+
+          // Redirection basée sur le rôle de l'utilisateur
+          const userRole = response.userDetails.role;
+          if (userRole === Role.ADMIN) {
+            this.router.navigateByUrl('/admin/list-user');
+          } else if (userRole === Role.AGENT) {
+            this.router.navigateByUrl('/agent/agent-profile');
+          } else {
+            this.router.navigateByUrl('/client/client-profile');
+          }
+        } else {
+          Swal.fire({
+            icon: 'warning',
+            title: 'Account Disabled',
+            text: 'Your account is currently disabled. Please contact support.',
+          });
+        }
       },
-
-      error: (error) => {
-        this.loading = false;
-
+      error: (err: any) => {
         Swal.fire({
           icon: 'error',
-          title: 'Erreur',
-          text: error?.error?.message || error?.error || 'Email ou mot de passe incorrect',
+          title: 'Login Failed',
+          text: err.error.message || 'An error occurred. Please try again.',
         });
       },
     });

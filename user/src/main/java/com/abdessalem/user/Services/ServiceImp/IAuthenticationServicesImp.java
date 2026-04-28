@@ -37,11 +37,11 @@ public class IAuthenticationServicesImp implements IAuthenticationServices {
 
     @Override
     public Agent registerAgent(Agent agent) {
+
         if (userRepository.findByEmail(agent.getEmail()).isPresent()) {
             throw new IllegalArgumentException("un agent avec cet email existe déja");
         }
-
-
+        agent.setIsActive(true);
         agent.setPassword(passwordEncoder.encode(agent.getPassword()));
         return agentRepository.save(agent);
     }
@@ -55,7 +55,7 @@ public class IAuthenticationServicesImp implements IAuthenticationServices {
         Optional<User> utilisateurOptional = userRepository.findById(id);
         if (utilisateurOptional.isPresent()) {
             User utilisateur = utilisateurOptional.get();
-            utilisateur.setActive(!utilisateur.isActive());
+            utilisateur.setIsActive(!utilisateur.getIsActive());
 
             User utilisateurUpdated=  userRepository.save(utilisateur);
 
@@ -124,11 +124,12 @@ public class IAuthenticationServicesImp implements IAuthenticationServices {
 
     @Override
     public Client RegisterClient(Client client) {
+
         if (userRepository.findByEmail(client.getEmail()).isPresent()) {
             throw new IllegalArgumentException("un client avec cet email existe déja");
         }
 
-
+        client.setIsActive(false);
         client.setPassword(passwordEncoder.encode(client.getPassword()));
         return clientRepository.save(client);
     }
@@ -143,6 +144,7 @@ public class IAuthenticationServicesImp implements IAuthenticationServices {
         dto.setPassword(user.getPassword());
         dto.setRole(user.getRole());
         dto.setTelephone(user.getTelephone());
+        dto.setIsActive(user.getIsActive());
     return dto;
     }
 
@@ -159,6 +161,7 @@ public class IAuthenticationServicesImp implements IAuthenticationServices {
      dto.setTelephone(agent.getTelephone());
         dto.setMatricule(agent.getMatricule());
         dto.setAgence(agent.getAgence());
+        dto.setIsActive(agent.getIsActive());
 
         return dto;
     }
@@ -173,6 +176,7 @@ public class IAuthenticationServicesImp implements IAuthenticationServices {
         dto.setPassword(client.getPassword());
         dto.setRole(client.getRole());
         dto.setAdresse(client.getAdresse());
+        dto.setIsActive(client.getIsActive());
         dto.setNumeroPermis(client.getNumeroPermis());
 
         return dto;

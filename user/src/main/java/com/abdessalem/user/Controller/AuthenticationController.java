@@ -36,7 +36,7 @@ import java.security.SecureRandom;
 import java.util.*;
 
 @RestController
-//@CrossOrigin("*")
+
 @RequestMapping("/auth")
 @RequiredArgsConstructor
 @Slf4j
@@ -90,6 +90,7 @@ public ResponseEntity<Agent> registerAgent(@RequestParam("nom") String nom,
   agent.setMatricule(matricule);
   agent.setAgence(agence);
   agent.setRole(Role.AGENT);
+
 
 
 
@@ -241,7 +242,7 @@ public ResponseEntity<Agent> registerAgent(@RequestParam("nom") String nom,
   public ResponseEntity<?> loginn(@RequestBody User user) {
    try{
      Optional<User> user_=userRepository.findByEmail(user.getEmail());
-     if (user_.isPresent() && !user_.get().isActive()){
+     if (user_.isPresent() && !user_.get().getIsActive()){
        return new ResponseEntity<>("ACCOUNT EST NON ACTIVE",HttpStatus.OK);
      }else {
 
@@ -560,7 +561,7 @@ public ClientDTO getClientById(@PathVariable Long id) {
           .numeroPermis(client.getNumeroPermis())
           .dateCreation(client.getDateCreation())
           .dateModification(client.getDateModification())
-          .isActive(client.isActive())
+          .isActive(client.getIsActive())
           .build();
 }
 

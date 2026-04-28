@@ -1,0 +1,515 @@
+<!-- @if (isLoading) {
+  <div class="spinner-overlay">
+    <div class="text-center spinner-grow text-danger" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+} @else { -->
+<div id="db-wrapper">
+  <!-- navbar vertical -->
+  <!-- Sidebar -->
+  <nav class="navbar-vertical navbar">
+    <div class="vh-100" data-simplebar>
+      <!-- Brand logo -->
+      <a class="navbar-brand">
+        <img
+          src="data:image/jpeg;base64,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"
+          class="img-fluid custumer-radius"
+          alt="esprit"
+        />
+      </a>
+
+      <ul class="navbar-nav flex-column" id="sideNavbar">
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            data-bs-toggle="collapse"
+            data-bs-target="#navDashboard"
+            aria-expanded="false"
+            aria-controls="navDashboard"
+          >
+            <i class="fas fa-tachometer-alt me-2"></i>
+            Dashboard
+          </a>
+          <div id="navDashboard" class="collapse show" data-bs-parent="#sideNavbar">
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  routerLink="/admin/KpiBoard"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                >
+                  Vue d'ensemble
+                </a>
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  routerLink="/admin/admin-analytics"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                >
+                  analytique
+                </a>
+              </li>
+            </ul>
+          </div>
+        </li>
+
+        <!-- Gestion des Utilisateurs -->
+        <li class="nav-item">
+          <a
+            class="nav-link collapsed"
+            data-bs-toggle="collapse"
+            data-bs-target="#navProfile"
+            aria-expanded="false"
+            aria-controls="navProfile"
+          >
+            <i class="fas fa-users me-2"></i>
+            Utilisateurs
+          </a>
+          <div id="navProfile" class="collapse" data-bs-parent="#sideNavbar">
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  routerLink="ajouter-tuteur"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                >
+                  <i class="fas fa-user-plus me-2"></i>
+                  Ajouter Tuteur
+                </a>
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  routerLink="ajouter-etudiant"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                >
+                  <i class="fas fa-user-graduate me-2"></i>
+                  Ajouter Étudiant
+                </a>
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  routerLink="list-tuteur"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                >
+                  <i class="fas fa-list-ul me-2"></i>
+                  Liste Tuteurs
+                </a>
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  routerLink="list-etudiant"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                >
+                  <i class="fas fa-list-ul me-2"></i>
+                  Liste Étudiants
+                </a>
+              </li>
+            </ul>
+          </div>
+        </li>
+
+        <!-- Gestion des Entreprises -->
+        <li class="nav-item">
+          <a
+            class="nav-link collapsed"
+            data-bs-toggle="collapse"
+            data-bs-target="#navCompany"
+            aria-expanded="false"
+            aria-controls="navCompany"
+          >
+            <i class="fas fa-building me-2"></i>
+            Entreprises
+          </a>
+          <div id="navCompany" class="collapse" data-bs-parent="#sideNavbar">
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  routerLink="ajouter-company"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                >
+                  <i class="fas fa-plus me-2"></i>
+                  Ajouter Entreprise
+                </a>
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  routerLink="list-entreprise"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                >
+                  <i class="fas fa-list-ul me-2"></i>
+                  Liste Entreprises
+                </a>
+              </li>
+            </ul>
+          </div>
+        </li>
+
+        <!-- Gestion des Sujets -->
+        <li class="nav-item">
+          <a
+            class="nav-link collapsed"
+            data-bs-toggle="collapse"
+            data-bs-target="#navSujets"
+            aria-expanded="false"
+            aria-controls="navSujets"
+          >
+            <i class="fas fa-book me-2"></i>
+            Sujets
+          </a>
+          <div id="navSujets" class="collapse" data-bs-parent="#sideNavbar">
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  routerLink="list-sujet"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                >
+                  <i class="fas fa-list-ul me-2"></i>
+                  Liste Sujets
+                </a>
+              </li>
+            </ul>
+          </div>
+        </li>
+
+        <!-- Historique Plateforme -->
+        <li class="nav-item">
+          <a
+            class="nav-link collapsed"
+            data-bs-toggle="collapse"
+            data-bs-target="#navHistorique"
+            aria-expanded="false"
+            aria-controls="navHistorique"
+          >
+            <i class="fas fa-history me-2"></i>
+            Historique
+          </a>
+          <div id="navHistorique" class="collapse" data-bs-parent="#sideNavbar">
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  routerLink="historique-plateforme"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                >
+                  <i class="fas fa-clock me-2"></i>
+                  Activités
+                </a>
+              </li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <main id="page-content">
+    <div class="header">
+      <!-- navbar -->
+      <nav class="navbar-default navbar navbar-expand-lg">
+        <a id="nav-toggle" href="#">
+          <i class="fe fe-menu"></i>
+        </a>
+        <div class="ms-lg-3 d-none d-md-none d-lg-block">
+          <!-- Form -->
+          <form class="d-flex align-items-center">
+            <span class="position-absolute ps-3 search-icon">
+              <i class="fe fe-search"></i>
+            </span>
+            <input type="search" class="form-control ps-6" placeholder="Search Entire Dashboard" />
+          </form>
+        </div>
+        <!--Navbar nav -->
+        <div class="ms-auto d-flex">
+          <ul class="navbar-nav navbar-right-wrap ms-2 d-flex nav-top-wrap">
+            <li class="dropdown stopevent">
+              <a
+                class="btn btn-light btn-icon rounded-circle indicator indicator-primary"
+                href="#"
+                role="button"
+                id="dropdownNotification"
+                data-bs-toggle="dropdown"
+                aria-haspopup="true"
+                aria-expanded="false"
+              >
+                <i class="fe fe-bell"></i>
+              </a>
+              <div
+                class="dropdown-menu dropdown-menu-end dropdown-menu-lg"
+                aria-labelledby="dropdownNotification"
+              >
+                <div>
+                  <div
+                    class="border-bottom px-3 pb-3 d-flex justify-content-between align-items-center"
+                  >
+                    <span class="h4 mb-0">Notifications</span>
+                    <a href="# ">
+                      <span class="align-middle">
+                        <i class="fe fe-settings me-1"></i>
+                      </span>
+                    </a>
+                  </div>
+                  <!-- List group -->
+                  <ul class="list-group list-group-flush" data-simplebar style="max-height: 300px">
+                    <li class="list-group-item bg-light">
+                      <div class="row">
+                        <div class="col">
+                          <a class="text-body" href="#">
+                            <div class="d-flex">
+                              <img
+                                src="../../assets/images/avatar/avatar-1.jpg"
+                                alt=""
+                                class="avatar-md rounded-circle"
+                              />
+                              <div class="ms-3">
+                                <h5 class="fw-bold mb-1">Kristin Watson:</h5>
+                                <p class="mb-3">
+                                  Krisitn Watsan like your comment on course Javascript
+                                  Introduction!
+                                </p>
+                                <span class="fs-6">
+                                  <span>
+                                    <span class="fe fe-thumbs-up text-success me-1"></span>
+                                    2 hours ago,
+                                  </span>
+                                  <span class="ms-1">2:19 PM</span>
+                                </span>
+                              </div>
+                            </div>
+                          </a>
+                        </div>
+                        <div class="col-auto text-center me-2">
+                          <a
+                            href="#"
+                            class="badge-dot bg-info"
+                            data-bs-toggle="tooltip"
+                            data-bs-placement="top"
+                            title="Mark as read"
+                          ></a>
+                          <div>
+                            <a
+                              href="#"
+                              class="bg-transparent"
+                              data-bs-toggle="tooltip"
+                              data-bs-placement="top"
+                              title="Remove"
+                            >
+                              <i class="fe fe-x"></i>
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="list-group-item">
+                      <div class="row">
+                        <div class="col">
+                          <a class="text-body" href="#">
+                            <div class="d-flex">
+                              <img
+                                src="../../assets/images/avatar/avatar-2.jpg"
+                                alt=""
+                                class="avatar-md rounded-circle"
+                              />
+                              <div class="ms-3">
+                                <h5 class="fw-bold mb-1">Brooklyn Simmons</h5>
+                                <p class="mb-3">Just launched a new Courses React for Beginner.</p>
+                                <span class="fs-6">
+                                  <span>
+                                    <span class="fe fe-thumbs-up text-success me-1"></span>
+                                    Oct 9,
+                                  </span>
+                                  <span class="ms-1">1:20 PM</span>
+                                </span>
+                              </div>
+                            </div>
+                          </a>
+                        </div>
+                        <div class="col-auto text-center me-2">
+                          <a
+                            href="#"
+                            class="badge-dot bg-secondary"
+                            data-bs-toggle="tooltip"
+                            data-bs-placement="top"
+                            title="Mark as unread"
+                          ></a>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="list-group-item">
+                      <div class="row">
+                        <div class="col">
+                          <a class="text-body" href="#">
+                            <div class="d-flex">
+                              <img
+                                src="../../assets/images/avatar/avatar-3.jpg"
+                                alt=""
+                                class="avatar-md rounded-circle"
+                              />
+                              <div class="ms-3">
+                                <h5 class="fw-bold mb-1">Jenny Wilson</h5>
+                                <p class="mb-3">
+                                  Krisitn Watsan like your comment on course Javascript
+                                  Introduction!
+                                </p>
+                                <span class="fs-6">
+                                  <span>
+                                    <span class="fe fe-thumbs-up text-info me-1"></span>
+                                    Oct 9,
+                                  </span>
+                                  <span class="ms-1">1:56 PM</span>
+                                </span>
+                              </div>
+                            </div>
+                          </a>
+                        </div>
+                        <div class="col-auto text-center me-2">
+                          <a
+                            href="#"
+                            class="badge-dot bg-secondary"
+                            data-bs-toggle="tooltip"
+                            data-bs-placement="top"
+                            title="Mark as unread"
+                          ></a>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="list-group-item">
+                      <div class="row">
+                        <div class="col">
+                          <a class="text-body" href="#">
+                            <div class="d-flex">
+                              <img
+                                src="../../assets/images/avatar/avatar-4.jpg"
+                                alt=""
+                                class="avatar-md rounded-circle"
+                              />
+                              <div class="ms-3">
+                                <h5 class="fw-bold mb-1">Sina Ray</h5>
+                                <p class="mb-3">
+                                  You earn new certificate for complete the Javascript Beginner
+                                  course.
+                                </p>
+                                <span class="fs-6">
+                                  <span>
+                                    <span class="fe fe-award text-warning me-1"></span>
+                                    Oct 9,
+                                  </span>
+                                  <span class="ms-1">1:56 PM</span>
+                                </span>
+                              </div>
+                            </div>
+                          </a>
+                        </div>
+                        <div class="col-auto text-center me-2">
+                          <a
+                            href="#"
+                            class="badge-dot bg-secondary"
+                            data-bs-toggle="tooltip"
+                            data-bs-placement="top"
+                            title="Mark as unread"
+                          ></a>
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                  <div class="border-top px-3 pt-3 pb-0">
+                    <a href="../notification-history.html" class="text-link fw-semibold"
+                      >See all Notifications</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </li>
+            <!-- List -->
+            <li class="dropdown ms-2">
+              <a
+                class="rounded-circle"
+                href="#"
+                role="button"
+                id="dropdownUser"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                <div class="avatar avatar-md avatar-indicators avatar-online">
+                  <img alt="avatar" src="../../assets/Admin-bro.png" class="rounded-circle" />
+                </div>
+              </a>
+              <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownUser">
+                <div class="dropdown-item">
+                  <div class="d-flex">
+                    <div class="avatar avatar-md avatar-indicators avatar-online">
+                      <img alt="avatar" src="../../assets/Admin-bro.png" class="rounded-circle" />
+                    </div>
+                    <div class="ms-3 lh-1">
+                      <h5 class="mb-1">Administrateur</h5>
+                      <p class="mb-0">{{ userconnect.email }}</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="dropdown-divider"></div>
+                <!-- <ul class="list-unstyled">
+
+                  <li>
+                    <a class="dropdown-item" href="../profile-edit.html">
+                      <i class="fe fe-user me-2"></i>
+                      Profile
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      href="../student-subscriptions.html"
+                    >
+                      <i class="fe fe-star me-2"></i>
+                      Subscription
+                    </a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="#">
+                      <i class="fe fe-settings me-2"></i>
+                      Settings
+                    </a>
+                  </li>
+                </ul> -->
+                <div class="dropdown-divider"></div>
+                <ul class="list-unstyled">
+                  <li style="cursor: pointer">
+                    <a class="dropdown-item" (click)="logout()">
+                      <i class="fe fe-power me-2"></i>
+                      Se déconnecter
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Page Header -->
+    <!-- Container fluid -->
+    <section class="container-fluid p-4">
+      <router-outlet></router-outlet>
+    </section>
+  </main>
+</div>
+<!-- } -->
